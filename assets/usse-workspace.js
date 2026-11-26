@@ -14,6 +14,7 @@
 
   const page = body.dataset.hubPage;
   const config = {
+    'ajm-analytics': ['Analytics & page controls', 'Traffic across your platform.', 'Measure visits and manage public availability.', 'Choose Traffic analytics or Pages & sections.'],
     'ajm-categories': ['Categories & subsegments', 'Keep your choices current.', 'Manage categories used in Marketplace and business listings.', 'Choose a catalogue and a parent, then add the missing category or subsegment.'],
     'ajm-marketplace-admin': ['Marketplace offerings', 'Three offerings. Clearly in view.', 'Separate listings, webpages and banners.', 'Switch between registers and use the banner size and placement preview before configuring a campaign.'],
     'ajm-jobzone-admin': ['JobZone monitoring', 'Opportunity, in view.', 'Moderate employer vacancies and monitor activity.', 'Review vacancy content, publish or return it, and monitor aggregate activity. Applicant details stay with each posting employer.'],
@@ -55,6 +56,7 @@
     ['ajm-jobzone-admin', 'JobZone monitoring', 'people'],
     ['ajm-admin-panel', 'Directory & reports', 'list'],
     ['ajm-categories', 'Categories & subsegments', 'list'],
+    ['ajm-analytics', 'Analytics & page controls', 'chart'],
     ['ajm-ad-management', 'Advertising & accounts', 'chart'],
     ['referral-agreements', 'Partners & referrals', 'people']
   ];
@@ -117,7 +119,7 @@
   for (const container of document.querySelectorAll('#admin-content,#app,#workspace')) observer.observe(container, {attributes:true,attributeFilter:['style','hidden','class']});
   body.classList.add('hub-enhanced');
 
-  if (['admin-app','ajm-marketplace-admin','ajm-jobzone-admin','ajm-categories'].includes(page)) return;
+  if (['admin-app','ajm-marketplace-admin','ajm-jobzone-admin','ajm-categories','ajm-analytics'].includes(page)) return;
   const host = document.querySelector('#admin-content, #app, body > main');
   if (host) {
     const intro = document.createElement('div'); intro.className = 'hub-work-intro';

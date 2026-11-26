@@ -92,6 +92,10 @@
     {
       "source": "/ajm-categories",
       "destination": "/ajm-categories.html"
+    },
+    {
+      "source": "/ajm-analytics",
+      "destination": "/ajm-analytics.html"
     }
   ],
   "headers": [
