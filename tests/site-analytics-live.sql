@@ -36,6 +36,8 @@ BEGIN
     IF (r#>>'{daily,0,page_views}')::int<>1 OR (r#>>'{daily,1,page_views}')::int<>1 THEN RAISE EXCEPTION 'Jamaica date boundary failed';END IF;
     r:=public.site_analytics('2099-11-25','2099-11-26','marketplace');
     IF (r#>>'{kpis,page_views}')::int<>1 OR (r#>>'{kpis,section_views}')::int<>1 THEN RAISE EXCEPTION 'Section range failed';END IF;
+    r:=public.site_analytics('2099-11-25','2099-11-26','marketplace-browse');
+    IF (r#>>'{kpis,visitors}')::int<>1 OR (r#>>'{kpis,sessions}')::int<>1 THEN RAISE EXCEPTION 'Child-section unique totals failed';END IF;
     IF (SELECT count(*) FROM public.ad_events)<>ad_count OR (SELECT count(*) FROM public.profiles)<>profile_count THEN RAISE EXCEPTION 'Existing reports or accounts changed';END IF;
 END;
 $checks$;

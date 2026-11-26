@@ -16,6 +16,7 @@ GRANT USAGE ON SCHEMA auth,public TO anon,authenticated;`);
 await db.query("INSERT INTO profiles VALUES($1,'admin','active'),($2,'member','active'),($3,'admin','active')",[admin,member,unverified]);
 await db.query('INSERT INTO auth.users VALUES($1,now()),($2,now()),($3,null)',[admin,member,unverified]);
 await db.exec(fs.readFileSync('supabase/migrations/20261126133246_section_controls_and_site_analytics.sql','utf8'));
+await db.exec(fs.readFileSync('supabase/migrations/20261126135758_section_analytics_unique_totals.sql','utf8'));
 const as=async(uid='',role='authenticated')=>db.exec(`RESET ROLE;SELECT set_config('test.uid','${uid}',false);SET ROLE ${role};`);
 const controls=async(action='list',payload={})=>(await db.query('SELECT manage_site_sections($1,$2) r',[action,payload])).rows[0].r;
 const report=async(from='2026-11-25',to='2026-11-26',section=null)=>(await db.query('SELECT site_analytics($1,$2,$3) r',[from,to,section])).rows[0].r;
@@ -51,6 +52,7 @@ await as(admin);
 let data=await report();assert.equal(data.kpis.page_views,4);assert.equal(data.kpis.visitors,2);assert.equal(data.kpis.sessions,2);assert.equal(data.kpis.interactions,1);assert.equal(data.kpis.section_views,1);assert.equal(data.kpis.unidentified_views,1);
 assert.deepEqual(data.daily.map(row=>row.page_views),[1,3]);assert.equal((await report('2026-11-25','2026-11-25')).kpis.page_views,1);assert.equal((await report('2026-11-26','2026-11-26')).kpis.page_views,3);
 assert.equal((await report('2026-11-25','2026-11-26','marketplace')).kpis.page_views,3);assert.equal((await report('2026-11-25','2026-11-26','marketplace-browse')).kpis.section_views,1);
+const childReport=await report('2026-11-25','2026-11-26','marketplace-browse');assert.equal(childReport.kpis.visitors,1);assert.equal(childReport.kpis.sessions,1);assert.equal(childReport.daily[1].visitors,1);
 assert.equal(data.sections.find(s=>s.key==='directory').page_views,0,'quiet sections still appear');
 await db.close();
 // Public route canonicalization excludes private pages and visitor form/query data.
