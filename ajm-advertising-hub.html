@@ -1948,15 +1948,15 @@
                         </div>
                         <div class="listing-type-option">
                             <input type="radio" name="listing_type" id="lt-silver" value="silver" />
-                            <label for="lt-silver">Silver Webpage<br><small style="font-weight:400;color:var(--muted)">Essentials + 3 photos</small></label>
+                            <label for="lt-silver">Silver Webpage<br><small style="font-weight:400;color:var(--muted)">Ask AJM about access</small></label>
                         </div>
                         <div class="listing-type-option">
                             <input type="radio" name="listing_type" id="lt-gold" value="gold" />
-                            <label for="lt-gold">Gold Webpage<br><small style="font-weight:400;color:var(--muted)">Media, leads & offers</small></label>
+                            <label for="lt-gold">Gold Webpage<br><small style="font-weight:400;color:var(--muted)">Ask AJM about access</small></label>
                         </div>
                         <div class="listing-type-option">
                             <input type="radio" name="listing_type" id="lt-platinum" value="platinum" />
-                            <label for="lt-platinum">Platinum Webpage<br><small style="font-weight:400;color:var(--muted)">Booking, tour & chat</small></label>
+                            <label for="lt-platinum">Platinum Webpage<br><small style="font-weight:400;color:var(--muted)">Ask AJM about access</small></label>
                         </div>
                     </div>
                     <div style="font-size:.8125rem;color:var(--muted);margin-top:8px;">Paid webpage tiers require AJM approval and package activation before the builder unlocks.</div>
@@ -2100,7 +2100,7 @@
         </div>
     </section>
 
-<section class="market-offering-strip" aria-label="Three AJM web offerings"><article><small>01 · DIRECTORY LISTING</small><h2>Be found.</h2><p>A searchable business record with your details and contact options.</p><button type="button" onclick="handlePostListingClick()">Post a directory listing →</button></article><article><small>02 · BUSINESS WEBPAGE</small><h2>Your own space.</h2><p>A dedicated Silver, Gold or Platinum webpage connected to your listing.</p><button type="button" onclick="openAdvertiseModal({productType:'webpage'})">View webpage packages →</button></article><article><small>03 · WEB BANNER</small><h2>Put your brand in view.</h2><p>A separate campaign with banner artwork, page placements and performance tracking.</p><button type="button" onclick="openAdvertiseModal({productType:'display_ad'})">View banner packages →</button></article></section>
+<section class="market-offering-strip" aria-label="Three AJM web offerings"><article><small>01 · DIRECTORY LISTING</small><h2>Be found.</h2><p>A searchable business record with your details and contact options.</p><button type="button" onclick="handlePostListingClick()">Post a directory listing →</button></article><article><small>02 · BUSINESS WEBPAGE</small><h2>Your own space.</h2><p>A dedicated Silver, Gold or Platinum webpage connected to your listing.</p><button type="button" onclick="openAdvertiseModal({productType:'webpage'})">Explore webpage access →</button></article><article><small>03 · WEB BANNER</small><h2>Put your brand in view.</h2><p>A separate campaign with banner artwork, page placements and performance tracking.</p><button type="button" onclick="openAdvertiseModal({productType:'display_ad'})">Explore advertising access →</button></article></section>
     <!-- Webpage Packages Modal (Hidden by default, opened by Advertise Here FAB) -->
     <div id="webpage-packages-modal" class="modal-overlay" role="dialog" aria-modal="true">
         <div class="modal-box" style="max-width: 1100px; padding: 40px; background: var(--panel); border: 1px solid var(--glass-border);">
@@ -2111,23 +2111,8 @@
                     <div><div class="packages-kicker">For paying AJM clients</div><h2 style="font-size:2.4rem;">Your own business webpage</h2></div>
                     <p style="font-size:1rem; max-width:600px;">Free members can keep a standard directory listing. Existing members can upgrade one of their listings here, pay by bank transfer, and use the webpage builder after AJM confirms the payment and activates the package.</p>
                 </div>
-                <div class="package-grid">
-                    <article class="package-card silver">
-                        <div class="package-tier">Silver</div><h3>Business Essentials</h3><div class="package-price">Contact AJM for pricing</div>
-                        <ul><li>Business logo and contact details</li><li>About section and services</li><li>Operating hours</li><li>Up to 3 gallery photos</li></ul>
-                        <button class="btn btn-ghost" style="width:100%;" onclick="startWebpageUpgrade(null, 'silver')">Choose Silver</button>
-                    </article>
-                    <article class="package-card gold">
-                        <div class="package-tier">Gold</div><h3>Lead Generator</h3><div class="package-price">Contact AJM for pricing</div>
-                        <ul><li>Everything in Silver</li><li>Hero image and video gallery</li><li>Google Map and customer reviews</li><li>Lead form, offers and coupons</li></ul>
-                        <button class="btn btn-primary" style="width:100%;" onclick="startWebpageUpgrade(null, 'gold')">Choose Gold</button>
-                    </article>
-                    <article class="package-card platinum">
-                        <div class="package-tier">Platinum</div><h3>Premier Experience</h3><div class="package-price">Contact AJM for pricing</div>
-                        <ul><li>Everything in Gold</li><li>Cinematic cover and virtual tour</li><li>Booking and featured testimonials</li><li>Tracked calls and live chat</li></ul>
-                        <button class="btn btn-ghost" style="width:100%;border-color:rgba(98,183,255,.4);" onclick="startWebpageUpgrade(null, 'platinum')">Choose Platinum</button>
-                    </article>
-                </div>
+                <p>Explore AJM Silver Webpage, AJM Gold Webpage and AJM Platinum Webpage. Sign in to request access to the detailed catalogue.</p>
+                <button class="btn btn-primary" type="button" onclick="openWebpagePackages()">Enquire &amp; request access</button>
                 <div class="segment-strip"><strong>Available market segments</strong><div class="segment-pills"><span class="segment-pill">Local businesses & directories</span><span class="segment-pill">Professional & niche services</span><span class="segment-pill">B2B suppliers & wholesale</span><span class="segment-pill">Hospitality, accommodation, weddings & events</span><span class="segment-pill">Automotive, collectibles & precious metals</span></div></div>
             </section>
         </div>
@@ -3781,10 +3766,11 @@
 
 
 <!-- FAB -->
-<button id="advertise-fab" onclick="openAdvertiseModal()" aria-label="View advertising packages">
+<button id="advertise-fab" onclick="openAdvertiseModal()" aria-label="Enquire about AJM advertising">
     <span class="fab-icon">📢</span> Do you want to advertise here?
 </button>
 
+<style>#adv-access-panel{margin:18px 0;padding:18px;border:1px solid var(--glass-border);border-radius:12px;background:var(--glass-bg)}#adv-access-panel textarea{display:block;width:100%;min-height:96px;margin:8px 0 12px;padding:12px;border:1px solid var(--glass-border);border-radius:9px;background:var(--panel);color:var(--text);font:inherit}#adv-access-panel p{margin:0 0 10px}#adv-access-panel a{display:inline-block;margin-top:12px}</style>
 <!-- Package Selection Modal -->
 <div id="advertise-modal" role="dialog" aria-modal="true" aria-labelledby="adv-modal-heading">
     <div class="adv-modal-box">
@@ -3796,7 +3782,7 @@
             <div class="adv-modal-subtitle" id="adv-modal-subtitle">Choose an advertising package to get your business in front of thousands of Jamaicans.</div>
             <div class="adv-alert info show" id="adv-catalog-guidance" style="margin-bottom:18px;">Business webpage packages upgrade an existing directory listing. Display-ad packages create advertisements for the listed placements. Prices, durations and payment destinations are managed by AJM.</div>
             <div id="adv-package-message" class="adv-alert info" role="status"></div>
-            <div class="pkg-grid" id="adv-pkg-grid">
+            <section id="adv-access-panel" class="market-note" aria-live="polite" hidden></section><div class="pkg-grid" id="adv-pkg-grid">
                 <div style="color: var(--hub-muted);text-align:center;padding:40px;grid-column:1/-1;">Loading packages...</div>
             </div>
             <div style="display:flex;justify-content:flex-end;">
@@ -3912,6 +3898,9 @@
     const sb = createClient(ADVERTISING_SUPABASE_URL, ADVERTISING_SUPABASE_ANON_KEY);
 
     let advPackages = [];
+    let advAccess = {state: 'sign_in', can_view_details: false};
+    let advCatalogVersion = 0;
+    let advIdentityVersion = 0;
     let advSelectedPkg = null;
     let advCurrentUser = null;
     let advCurrentOrder = null;
@@ -3977,7 +3966,34 @@
         return { label: code.includes('silver') ? 'SILVER' : 'BASIC', bg: 'rgba(180,190,210,.06)', border: 'rgba(180,190,210,.25)', badge: '#52627a', badgeBg: 'rgba(180,190,210,.1)' };
     }
 
+    function renderAdvAccess() {
+        const panel=advEl('adv-access-panel');
+        panel.hidden=advAccess.can_view_details===true;
+        advEl('adv-next-btn').hidden=!panel.hidden;
+        if(panel.hidden){panel.replaceChildren();return;}
+        const messages={sign_in:'Sign in or register to request access to the detailed advertising catalogue.',verify_email:'Confirm your account email before requesting advertising access.',pending:'Your advertising access request is awaiting AJM review.',revoked:'Advertising catalogue access is unavailable for this account. Contact AJM about your review.',unavailable:'This account is unavailable. Contact AJM for assistance.',request_access:'AJM approval is required for detailed package information and new advertising orders.'};
+        panel.innerHTML='<p>'+advEscape(messages[advAccess.state] || 'Contact AJM about advertising access.')+'</p>'+
+            (advAccess.state==='sign_in'?'<button type="button" class="btn btn-primary" onclick="triggerLoginFromModal()">Sign in / register</button>':
+             advAccess.state==='request_access'?'<label for="adv-access-note">Tell AJM briefly what you would like to advertise</label><textarea id="adv-access-note" minlength="5" maxlength="1000" rows="3"></textarea><button type="button" class="btn btn-primary" id="adv-request-access" onclick="requestAdvAccess()">Request advertising access</button>':'')+
+            '<p><a href="index.html#booking">Contact the AJM team</a></p>';
+    }
+    window.requestAdvAccess=async function(){
+        const button=advEl('adv-request-access');if(!button || button.disabled)return;
+        const note=advEl('adv-access-note').value.trim();
+        if(note.length<5){advShowAlert('adv-package-message','Please add a short advertising enquiry.');return;}
+        button.disabled=true;const version=advCatalogVersion;
+        try{const {data,error}=await sb.rpc('request_advertising_access',{p_note:note});if(error)throw error;if(version!==advCatalogVersion)return;advAccess=data;renderAdvPackages();}
+        catch(error){if(version===advCatalogVersion)advShowAlert('adv-package-message',advFriendlyError(error,'The access request could not be sent. Please retry.'));}
+        finally{button.disabled=false;}
+    };
     function renderAdvPackages() {
+        renderAdvAccess();
+        if(advAccess.can_view_details!==true){
+            advEl('adv-next-btn').disabled=true;
+            const teasers=advPackages.filter(pkg=>!advProductFilter || (advProductFilter==='webpage' ? String(pkg.code).startsWith('ajm-webpage-') : !String(pkg.code).startsWith('ajm-webpage-')));
+            advEl('adv-pkg-grid').innerHTML=teasers.map(pkg=>'<article class="pkg-tile"><span class="pkg-tile-name">'+advEscape(pkg.name)+'</span></article>').join('');
+            return;
+        }
         const grid = advEl('adv-pkg-grid');
         grid.removeAttribute('style');
         const visiblePackages = advPackages
@@ -4010,33 +4026,26 @@
         });
     }
 
-    async function loadAdvPackages(force = false) {
-        if (advPackages.length && !force) return advPackages;
-        if (advCatalogPromise && !force) return advCatalogPromise;
-        const grid = advEl('adv-pkg-grid');
-        grid.innerHTML = '<div style="color: var(--hub-muted);text-align:center;padding:40px;grid-column:1/-1;">Loading current packages…</div>';
-        advCatalogPromise = (async () => {
-            const { data, error } = await sb.rpc('get_ad_catalog');
-            if (error) throw error;
-            advPackages = Array.isArray(data?.packages) ? data.packages : [];
-            renderAdvPackages();
-            return advPackages;
+    async function loadAdvPackages() {
+        const version=++advCatalogVersion;
+        const grid=advEl('adv-pkg-grid');
+        advPackages=[];advSelectedPkg=null;advAccess={state:'loading',can_view_details:false};
+        grid.textContent='Loading advertising access…';advEl('adv-access-panel').hidden=true;
+        advCatalogPromise=(async()=>{
+            const {data,error}=await sb.rpc('get_ad_catalog');if(error)throw error;
+            if(version!==advCatalogVersion)return [];
+            advAccess=data?.access || {state:'sign_in',can_view_details:false};
+            advPackages=Array.isArray(data?.packages)?data.packages:[];
+            renderAdvPackages();return advPackages;
         })();
-        try {
-            return await advCatalogPromise;
-        } catch (error) {
-            grid.textContent = advFriendlyError(error, 'Advertising packages could not be loaded. Please try again.');
-            grid.style.color = 'var(--hub-danger)';
-            grid.style.padding = '40px';
-            grid.style.gridColumn = '1 / -1';
-            advCatalogPromise = null;
-            return [];
-        }
+        try{return await advCatalogPromise;}
+        catch(error){if(version===advCatalogVersion){advAccess={state:'unavailable',can_view_details:false};grid.textContent=advFriendlyError(error,'Advertising information could not be loaded. Please retry.');renderAdvAccess();}return [];}
+        finally{if(version===advCatalogVersion)advCatalogPromise=null;}
     }
 
     window.selectAdvPackage = function(idx) {
         const pkg = advPackages[idx];
-        if (!pkg || pkg.is_orderable !== true) return;
+        if (advAccess.can_view_details!==true || !pkg || pkg.is_orderable !== true) return;
         advSelectedPkg = pkg;
         advCurrentOrder = null;
         document.querySelectorAll('#adv-pkg-grid .pkg-tile').forEach((tile) => tile.classList.remove('selected'));
@@ -4055,12 +4064,14 @@
         if (advOwnedListings.length && !force) return advOwnedListings;
         if (advListingsPromise && !force) return advListingsPromise;
         if (!advCurrentUser) return [];
+        const identity=advIdentityVersion;
         advListingsPromise = (async () => {
             const { data, error } = await sb.from('listings')
                 .select('id,business_name,status')
                 .eq('owner_user_id', advCurrentUser.id)
                 .order('created_at', { ascending: false });
             if (error) throw error;
+            if(identity!==advIdentityVersion)return [];
             advOwnedListings = data || [];
             return advOwnedListings;
         })();
@@ -4132,7 +4143,7 @@
     }
 
     window.advGoToStep2 = async function() {
-        if (!advSelectedPkg || advSelectedPkg.is_orderable !== true) return;
+        if (advAccess.can_view_details!==true || !advSelectedPkg || advSelectedPkg.is_orderable !== true) return;
         if (!advCurrentUser) {
             advShowStep('adv-step-login');
             return;
@@ -4666,7 +4677,9 @@
             return advMyOrders;
         }
         if (tbody) tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--muted);">Loading orders…</td></tr>';
+        const identity=advIdentityVersion;
         const { data, error } = await sb.rpc('get_my_ad_orders');
+        if(identity!==advIdentityVersion)return [];
         if (error) {
             if (tbody) tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;padding:20px;color: var(--hub-danger);">${advEscape(advFriendlyError(error, 'Orders could not be loaded.'))}</td></tr>`;
             return [];
@@ -4786,12 +4799,8 @@
         const webpageOnly = advProductFilter === 'webpage';
         const bannerOnly = advProductFilter === 'display_ad';
         advEl('adv-modal-heading').textContent = webpageOnly ? '🌐 Upgrade to a Business Webpage' : bannerOnly ? 'Web Banner Campaigns' : 'AJM Web Offerings';
-        advEl('adv-modal-subtitle').textContent = webpageOnly
-            ? 'Step 1 of 4: choose the Silver, Gold or Platinum package for an existing directory listing.'
-            : bannerOnly ? 'Choose a banner package for its page placements, run dates and artwork.' : 'Choose a webpage or a web banner campaign. Directory listings are managed separately.';
-        advEl('adv-catalog-guidance').textContent = webpageOnly
-            ? 'The price, duration and AJM bank-transfer destination shown here come from the current admin settings. Your builder unlocks only after AJM confirms payment.'
-            : bannerOnly ? 'Banner campaigns are separate from directory listings and webpages. A featured listing logo is a thumbnail; your campaign uses the artwork you upload. Prices and placements come from the current AJM package configuration.' : 'Business webpage packages upgrade an existing directory listing. Display-ad packages create advertisements for the listed placements. Prices, durations and payment destinations are managed by AJM.';
+        advEl('adv-modal-subtitle').textContent='Explore AJM advertising. Detailed packages and new orders require an approved account.';
+        advEl('adv-catalog-guidance').textContent='Sign in to check your access or request AJM review. Existing customers can still manage their own orders from their account dashboard.';
         if (!preserveSelection) {
             advSelectedPkg = null;
             advCurrentOrder = null;
@@ -4818,6 +4827,7 @@
         }
         advPreferredListingId = listingId || null;
         await window.openAdvertiseModal({ preserveListing: true, productType: 'webpage' });
+        if(advAccess.can_view_details!==true)return;
         const requestedCode = `ajm-webpage-${['silver', 'gold', 'platinum'].includes(preferredTier) ? preferredTier : 'silver'}`;
         const requestedPackage = advPackages.find((pkg) => pkg.code === requestedCode);
         const index = advPackages.findIndex((pkg) => pkg.code === requestedCode && pkg.is_orderable === true);
@@ -4869,10 +4879,15 @@
     sb.auth.onAuthStateChange((_event, session) => {
         const previousUserId = advCurrentUser?.id || null;
         advCurrentUser = session?.user || null;
-        if (!advCurrentUser || (previousUserId && previousUserId !== advCurrentUser.id)) {
-            advOwnedListings = [];
-            advMyOrders = [];
-            advListingsPromise = null;
+        if (previousUserId !== (advCurrentUser?.id || null) || _event==='SIGNED_OUT') {
+            ++advIdentityVersion;
+            ++advCatalogVersion;advPackages=[];advSelectedPkg=null;advCurrentOrder=null;
+            advAccess={state:advCurrentUser?'request_access':'sign_in',can_view_details:false};
+            advOwnedListings=[];advMyOrders=[];advListingsPromise=null;advCatalogPromise=null;advPendingProof=null;
+            for(const id of ['adv-selected-pkg-name','adv-selected-pkg-price','adv-options-list','adv-order-total','adv-payment-details','adv-payment-instructions-text','adv-order-number','adv-payment-package','adv-pkg-grid'])advEl(id)?.replaceChildren();
+            for(const id of ['adv-payment-ref','adv-proof-file','adv-creative-file'])if(advEl(id))advEl(id).value='';
+            advShowStep('adv-step-1');renderAdvAccess();advEl('adv-next-btn').disabled=true;
+            if(advCurrentUser && advEl('advertise-modal').classList.contains('open'))setTimeout(()=>loadAdvPackages(),0);
         }
         if (!advCurrentUser) {
             renderMyAdOrders();

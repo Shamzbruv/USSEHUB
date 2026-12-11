@@ -29,7 +29,7 @@ export const SITE_SECTIONS = [
 export const PRIVATE_PAGES = new Set([
     'admin-app','admin-offline','lead-inbox','master-admin','ajm-admin-panel','ajm-ad-management',
     'ajm-marketplace-admin','ajm-marketplace-manage','ajm-jobzone-admin','ajm-jobzone-employer',
-    'ajm-webpage-builder','ajm-categories','ajm-analytics','referral-agreements','sign-referral-agreement'
+    'ajm-webpage-builder','ajm-categories','ajm-analytics','ajm-ad-preparation','referral-agreements','sign-referral-agreement'
 ]);
 export const ACTIONS = ['page_view','section_view','contact','share','search','apply','outbound'];
 export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;

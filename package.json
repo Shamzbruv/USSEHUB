@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "npm run validate && npm run test:text && npm run test:renewal && npm run test:auth && npm run test:leads && npm run test:app && npm run test:marketplace && npm run test:emails && npm run test:referrals && npm run test:routing && npm run test:seo && npm run test:reports && npm run test:banner-controls && npm run test:analytics",
+    "test": "npm run validate && npm run test:text && npm run test:renewal && npm run test:auth && npm run test:leads && npm run test:app && npm run test:marketplace && npm run test:emails && npm run test:referrals && npm run test:routing && npm run test:seo && npm run test:reports && npm run test:banner-controls && npm run test:analytics && npm run test:advertising-access",
     "test:rls": "node test-rls.mjs",
     "test:commerce": "node test-advertising-workflow.mjs",
     "test:routing": "node test-routing.mjs",
@@ -26,7 +26,9 @@
     "test:reports": "node tests/ad-reporting.test.mjs",
     "test:banner-controls": "node tests/banner-position-controls.test.mjs",
     "deploy:marketplace-trials": "node scripts/deploy-marketplace-trials.mjs",
-    "test:analytics": "node tests/site-analytics.test.mjs && node tests/site-tracker.test.mjs"
+    "test:analytics": "node tests/site-analytics.test.mjs && node tests/site-tracker.test.mjs",
+    "test:advertising-access": "node tests/advertising-access.test.mjs",
+    "dev": "node server.mjs"
   },
   "keywords": [],
   "author": "",

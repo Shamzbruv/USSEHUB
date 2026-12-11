@@ -22,7 +22,7 @@ function actionLabel(key){return {contact:'Contact actions',share:'Share clicks'
 function renderReport(){
     const k=report.kpis;
     $('analytics-period').textContent=report.from+' through '+report.to+' · Jamaica time · Updated '+date(report.generated_at);
-    $('analytics-collection').textContent='Site-wide collection started '+date(report.tracking_since)+'. '+number(k.section_views)+' section views · '+number(k.maintenance_views)+' views of paused pages · '+number(k.unidentified_views)+' page views without a browser identifier.';
+    $('analytics-collection').textContent='Tracking enabled '+date(report.tracking_since)+'. '+(report.first_recorded_at?'First recorded traffic '+date(report.first_recorded_at)+'. ':'No traffic has been recorded yet. ')+number(k.section_views)+' section views · '+number(k.maintenance_views)+' views of paused pages · '+number(k.unidentified_views)+' page views without a browser identifier.';
     $('analytics-kpis').innerHTML=[['Page views',k.page_views],['Unique browsers',k.visitors],['Sessions',k.sessions],['Visitor actions',k.interactions]].map(([label,value])=>`<article><span>${e(label)}</span><strong>${number(value)}</strong></article>`).join('');
     $('analytics-sections').innerHTML=table(['Section','Page views','Section views','Browsers','Sessions','Actions'],report.sections.map(row=>[e(row.label),number(row.page_views),number(row.section_views),number(row.visitors),number(row.sessions),number(row.interactions)]));
     $('analytics-pages').innerHTML=table(['Page','Views','Browsers','Sessions'],report.pages.map(row=>[`<a href="${e(row.page_path)}" target="_blank" rel="noopener">${e(row.page_path)}</a>`,number(row.page_views),number(row.visitors),number(row.sessions)]));

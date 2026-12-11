@@ -2178,9 +2178,9 @@
                         <div>
                             <span class="mini-label">AJM Advertising Network</span>
                             <h3>Advertise your business here</h3>
-                            <p>Put your offer in front of visitors across the USSE homepage and AJM directory. Packages, pricing, durations, and placement options are available in the Advertising Hub.</p>
+                            <p>Explore AJM advertising for your business. Sign in to request access to package details, or contact the AJM team to discuss your goals.</p>
                         </div>
-                        <a class="btn btn-primary home-ad-cta" href="ajm-advertising-hub?advertise=1">View packages &amp; advertise</a>
+                        <a class="btn btn-primary home-ad-cta" href="ajm-advertising-hub?advertise=1">Enquire &amp; request access</a>
                     </div>
 
                     <div id="home-pkg-strip"></div>
@@ -2190,7 +2190,7 @@
                         <div class="home-ad-placeholder">
                             <div class="home-ad-placeholder-copy">
                                 <strong style="color: var(--hub-ink);">Your business could be featured here.</strong>
-                                <span>Choose a homepage advertising package and submit your creative for approval.</span>
+                                <span>Contact AJM about featuring your business. Advertising is subject to approval.</span>
                             </div>
                         </div>
                     </div>
@@ -2524,7 +2524,7 @@
         </div>
     </footer>
 
-    <a class="floating-advertise" href="ajm-advertising-hub?advertise=1" aria-label="View AJM advertising packages">
+    <a class="floating-advertise" href="ajm-advertising-hub?advertise=1" aria-label="Enquire about AJM advertising">
         <span aria-hidden="true">📣</span>
         <span>Advertise Here</span>
     </a>
@@ -2790,11 +2790,11 @@
         const copy = document.createElement('div');
         copy.className = 'home-ad-placeholder-copy';
         appendText(copy, 'strong', 'Your business could be featured here.', 'color:var(--hub-ink);');
-        appendText(copy, 'span', 'Choose a homepage advertising package and submit your creative for approval.');
+        appendText(copy, 'span', 'Contact AJM about featuring your business. Advertising is subject to approval.');
         const link = document.createElement('a');
         link.href = 'ajm-advertising-hub?advertise=1';
         link.className = 'btn btn-primary';
-        link.textContent = 'View advertising packages';
+        link.textContent = 'Enquire about advertising';
         copy.appendChild(link);
         placeholder.appendChild(copy);
         grid.appendChild(placeholder);
@@ -2930,11 +2930,11 @@
         return { color: 'rgba(255,255,255,.5)', bg: 'rgba(255,255,255,.08)', label: '' };
     }
 
-    async function renderHomePackagePricing() {
+    async function renderHomePackageTeasers() {
         const mount = document.getElementById('home-pkg-strip');
         if (!mount || mount.childElementCount) return;
 
-        const { data, error } = await adSupabase.rpc('get_ad_catalog');
+        const { data, error } = await adSupabase.rpc('get_public_ad_packages');
         const packages = (Array.isArray(data) ? data : (data?.packages || [])).slice(0, 6);
         if (error || !packages.length) return;
 
@@ -2949,15 +2949,12 @@
             card.style.setProperty('--accent-bg', meta.bg);
             if (meta.label) appendText(card, 'span', meta.label).className = 'home-pkg-card-badge';
             appendText(card, 'div', pkg.name).className = 'home-pkg-card-name';
-            const price = Number(pkg.price) > 0 ? `${pkg.currency} ${Number(pkg.price).toLocaleString()}` : 'Contact AJM for pricing';
-            appendText(card, 'div', price).className = 'home-pkg-card-price';
-            appendText(card, 'div', `${pkg.duration_days} days${pkg.is_orderable ? '' : ' · setup pending'}`).className = 'home-pkg-card-duration';
             packageGrid.appendChild(card);
         });
         mount.appendChild(packageGrid);
     }
 
-    await Promise.allSettled([renderHomePackagePricing(), renderLiveHomepageAds()]);
+    await Promise.allSettled([renderHomePackageTeasers(), renderLiveHomepageAds()]);
 </script>
 <script type="module" src="assets/usse-lead-capture.mjs?v=20261101-direct"></script>
 </body>

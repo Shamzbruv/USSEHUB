@@ -96,6 +96,10 @@
     {
       "source": "/ajm-analytics",
       "destination": "/ajm-analytics.html"
+    },
+    {
+      "source": "/ajm-ad-preparation",
+      "destination": "/ajm-ad-preparation.html"
     }
   ],
   "headers": [

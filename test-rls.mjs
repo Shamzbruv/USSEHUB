@@ -40,20 +40,13 @@ async function runTests() {
     failed = true;
   }
 
-  // Test: Should only see active ad packages
-  const { data: packages, error: packageErr } = await supabase.from('ad_packages').select('*');
-  if (packageErr) {
-    console.error('❌ Error reading ad_packages:', packageErr.message);
-    failed = true;
-  } else {
-    const inactive = packages.filter(p => !p.is_active);
-    if (inactive.length > 0) {
-      console.error('❌ Security risk: Inactive packages are publicly visible!');
-      failed = true;
-    } else {
-      console.log('✅ Only active ad_packages are publicly visible.');
-    }
-  }
+  // Package details are private; only names/codes may be advertised publicly.
+  const {data:packages,error:packageErr}=await supabase.from('ad_packages').select('*');
+  if(!packageErr && packages?.length){console.error('❌ Detailed packages are publicly readable.');failed=true;}
+  else console.log('✅ Anonymous detailed package reads are blocked.');
+  const {data:summary,error:summaryErr}=await supabase.rpc('get_public_ad_packages');
+  if(summaryErr || !Array.isArray(summary?.packages) || summary.packages.some(pkg=>Object.keys(pkg).some(key=>!['code','name'].includes(key)))){console.error('❌ Public package summary is not minimal.');failed=true;}
+  else console.log('✅ Public package summary exposes names and codes only.');
 
   // Test: Should not be able to read consultations
   const { data: consultations, error: consultErr } = await supabase.from('consultations').select('*');

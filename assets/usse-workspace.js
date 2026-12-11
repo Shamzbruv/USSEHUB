@@ -14,6 +14,7 @@
 
   const page = body.dataset.hubPage;
   const config = {
+    'ajm-ad-preparation': ['Ad access & image drafts', 'Prepare, then review.', 'Approve advertising access and prepare private single-image ads.', 'Public placement and submitter eligibility remain unconfirmed.'],
     'ajm-analytics': ['Analytics & page controls', 'Traffic across your platform.', 'Measure visits and manage public availability.', 'Choose Traffic analytics or Pages & sections.'],
     'ajm-categories': ['Categories & subsegments', 'Keep your choices current.', 'Manage categories used in Marketplace and business listings.', 'Choose a catalogue and a parent, then add the missing category or subsegment.'],
     'ajm-marketplace-admin': ['Marketplace offerings', 'Three offerings. Clearly in view.', 'Separate listings, webpages and banners.', 'Switch between registers and use the banner size and placement preview before configuring a campaign.'],
@@ -56,6 +57,7 @@
     ['ajm-jobzone-admin', 'JobZone monitoring', 'people'],
     ['ajm-admin-panel', 'Directory & reports', 'list'],
     ['ajm-categories', 'Categories & subsegments', 'list'],
+    ['ajm-ad-preparation', 'Ad access & image drafts', 'list'],
     ['ajm-analytics', 'Analytics & page controls', 'chart'],
     ['ajm-ad-management', 'Advertising & accounts', 'chart'],
     ['referral-agreements', 'Partners & referrals', 'people']
@@ -119,7 +121,7 @@
   for (const container of document.querySelectorAll('#admin-content,#app,#workspace')) observer.observe(container, {attributes:true,attributeFilter:['style','hidden','class']});
   body.classList.add('hub-enhanced');
 
-  if (['admin-app','ajm-marketplace-admin','ajm-jobzone-admin','ajm-categories','ajm-analytics'].includes(page)) return;
+  if (['admin-app','ajm-marketplace-admin','ajm-jobzone-admin','ajm-categories','ajm-analytics','ajm-ad-preparation'].includes(page)) return;
   const host = document.querySelector('#admin-content, #app, body > main');
   if (host) {
     const intro = document.createElement('div'); intro.className = 'hub-work-intro';
