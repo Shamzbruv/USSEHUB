@@ -27,7 +27,7 @@
     "test:banner-controls": "node tests/banner-position-controls.test.mjs",
     "deploy:marketplace-trials": "node scripts/deploy-marketplace-trials.mjs",
     "test:analytics": "node tests/site-analytics.test.mjs && node tests/site-tracker.test.mjs",
-    "test:advertising-access": "node tests/advertising-access.test.mjs",
+    "test:advertising-access": "node tests/advertising-access.test.mjs && node tests/ad-preparation-recovery.test.mjs",
     "dev": "node server.mjs"
   },
   "keywords": [],

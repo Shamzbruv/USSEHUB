@@ -29,6 +29,7 @@ await db.exec(`CREATE TABLE advertisements(id uuid PRIMARY KEY,order_id uuid,pac
 await db.exec(fs.readFileSync('supabase/migrations/20261126133246_section_controls_and_site_analytics.sql','utf8'));
 await db.exec(fs.readFileSync('supabase/migrations/20261126135758_section_analytics_unique_totals.sql','utf8'));
 const migration='supabase/migrations/20261211002651_approved_advertising_catalogue_and_image_preparation.sql';await db.exec(fs.readFileSync(migration,'utf8'));
+await db.exec(fs.readFileSync('supabase/migrations/20261211010629_fix_ad_preparation_listing_and_recovery.sql','utf8'));
 await db.query("INSERT INTO profiles(id,role,account_status) VALUES($1,'admin','active'),($2,'member','active'),($3,'member','active'),($4,'subscriber','active'),($5,'admin','active')",[admin,member,approved,subscriber,unverified]);await db.exec(`INSERT INTO auth.users SELECT id,CASE WHEN id='${unverified}' THEN null ELSE now() END FROM profiles`);
 await db.query("INSERT INTO payment_accounts(id,currency,is_active,is_default,bank_name,account_name,account_number,instructions,sort_order) VALUES($1,'JMD',true,true,'Test bank','Test','0','Test only',0)",[bank]);
 await db.query("INSERT INTO ad_packages VALUES($1,'banner','Banner Ad','Protected description','display_ad',25000,'JMD',30,ARRAY['home-top'],'{\"sidebar\":true}',null,false,1,$2,true)",[pkg,bank]);
@@ -45,12 +46,15 @@ await as(approved);assert.equal((await catalog()).access.reason,'approved_busine
 await as(admin);await review(approved,'revoked',0);await as(approved);assert.equal((await catalog()).access.state,'revoked');assert.equal((await db.query('SELECT * FROM ad_packages')).rows.length,0);
 await db.exec('RESET ROLE');await db.query("INSERT INTO memberships VALUES($1,'active',now()+interval '1 day',null)",[subscriber]);await as(subscriber);assert.equal((await catalog()).access.can_view_details,false,'a future membership does not approve today');await db.exec('RESET ROLE');await db.query('UPDATE memberships SET starts_at=now() WHERE user_id=$1',[subscriber]);await as(subscriber);assert.equal((await catalog()).access.reason,'active_membership');
 await as(admin);
+assert.deepEqual((await call('manage_single_image_ad',['list'])).preparations,[],'The authorized empty preparation list must load.');
 const reserve={id:crypto.randomUUID(),package_id:pkg,mime:'image/png',file_size:40};const image=await call('manage_single_image_ad',['reserve',reserve]);assert.equal((await call('manage_single_image_ad',['reserve',reserve])).order_id,image.order_id);
+const listedDraft=(await call('manage_single_image_ad',['list'])).preparations;assert.equal(listedDraft.length,1);assert.equal(listedDraft[0].id,image.id);assert.equal(listedDraft[0].order.id,image.order_id);assert.equal(listedDraft[0].order.total_price_snapshot,25000);
 const submit={id:reserve.id,headline:'A real business offer',body_text:'Clear advertising copy for review.',cta_url:'https://example.test/'};
 await assert.rejects(call('manage_single_image_ad',['submit',submit]),/incomplete/);
 await db.query('INSERT INTO storage.objects(bucket_id,name,metadata) VALUES($1,$2,$3)',['ad-image-preparations',image.object_path,{mimetype:'image/png',size:40}]);
 await assert.rejects(call('manage_single_image_ad',['submit',{...submit,cta_url:'https://user:password@example.test'}]),/HTTPS/);
 assert.equal((await call('manage_single_image_ad',['submit',submit])).state,'submitted');assert.equal((await call('manage_single_image_ad',['submit',submit])).duplicate,true);
+const listedSubmitted=(await call('manage_single_image_ad',['list'])).preparations;assert.equal(listedSubmitted[0].state,'submitted');assert.equal(listedSubmitted[0].order.creative_snapshot.headline,submit.headline);
 await db.exec('RESET ROLE');await assert.rejects(db.query("UPDATE ad_orders SET status='approved' WHERE id=$1",[image.order_id]),/not enabled/);
 await db.query("INSERT INTO advertisements(id,order_id,package_id,placement,status,starts_at,expires_at) VALUES(gen_random_uuid(),$1,$2,'home-top','active',now(),now()+interval '1 day')",[image.order_id,pkg]);await as('','anon');assert.equal((await call('get_active_advertisements')).advertisements.length,0,'prepared images never become public delivery');assert.equal((await db.query('SELECT * FROM storage.objects')).rows.length,0);
 await as(member);assert.equal((await db.query('SELECT * FROM storage.objects')).rows.length,0);await assert.rejects(db.query('INSERT INTO storage.objects(bucket_id,name,metadata) VALUES($1,$2,$3)',['ad-image-preparations',image.object_path+'other',{mimetype:'image/png',size:40}]),/row-level security/);

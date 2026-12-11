@@ -53,3 +53,11 @@ Images are in the private `ad-image-preparations` bucket. Signed URLs are genera
 | Two future specialized tabs | Names, purpose, content, intended users, approval rules, navigation position, owner, dependencies and phased rollout dates. Existing page switches support current pages; no unspecified future tabs are created. |
 
 The VayaPin screenshot itself is not present in this request, so the preparation uses the confirmed single-image/mobile-feed concept rather than claiming a pixel-identical reproduction.
+
+## Preparation loading repair
+
+Migration `20261211010629_fix_ad_preparation_listing_and_recovery.sql` replaces the preparation-list query aliases that conflicted with PL/pgSQL variables `d` and `o`. Empty lists and populated draft/submission lists now have regression coverage, including their linked order details. No orders, preparations, files, grants or publication settings are changed by this repair.
+
+The preparation page separates authentication checks from catalogue, access-request and image-list loading. A resource error retains the verified admin session, displays a readable section error and offers Refresh. Other sections remain usable. Successful submissions stay completed if refreshing the list fails, so retries cannot recreate an order. Sign-out and re-entry reset locked controls, and late responses cannot restore a previous account's draft. `tests/ad-preparation-recovery.test.mjs` exercises these states; it runs in `npm test`.
+
+The repair passed the full `npm test` suite and the live commerce/authorization checks in a rolled-back transaction. Browser QA with fixture admin data confirmed desktop and 390-pixel mobile failure recovery: the workspace stays visible, Refresh restores the image list, and no sign-in form appears during a resource failure. Production database migration checksum was verified after installation.

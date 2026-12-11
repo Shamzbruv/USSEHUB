@@ -26,6 +26,8 @@ BEGIN
  IF(public.get_ad_catalog()#>>'{access,can_view_details}')::boolean THEN RAISE EXCEPTION 'Subscriber role alone granted catalogue access';END IF;
  UPDATE public.profiles SET role=original_role WHERE id=pending_uid;
  PERFORM set_config('request.jwt.claim.sub',admin_uid::text,true);
+ result:=public.manage_single_image_ad('list');
+ IF jsonb_typeof(result->'preparations')<>'array' THEN RAISE EXCEPTION 'Authorized preparation list failed';END IF;
  result:=public.manage_advertising_access('review',jsonb_build_object('user_id',pending_uid,'status','approved','revision',1,'note','Rolled-back approval verification'));
  PERFORM set_config('request.jwt.claim.sub',pending_uid::text,true);
  IF NOT(public.get_ad_catalog()#>>'{access,can_view_details}')::boolean THEN RAISE EXCEPTION 'Approved requester cannot view details';END IF;
@@ -69,6 +71,8 @@ BEGIN
  INSERT INTO storage.objects(bucket_id,name,metadata) VALUES('ad-image-preparations',draft->>'object_path','{"size":40,"mimetype":"image/png"}');
  PERFORM public.manage_single_image_ad('submit',jsonb_build_object('id',draft->>'id','headline','Rollback image','body_text','Private verification','cta_url','https://example.test/'));
  IF(public.manage_single_image_ad('submit',jsonb_build_object('id',draft->>'id'))->>'duplicate')::boolean IS DISTINCT FROM true THEN RAISE EXCEPTION 'Image submission retry failed';END IF;
+ result:=public.manage_single_image_ad('list');
+ IF NOT EXISTS(SELECT 1 FROM jsonb_array_elements(result->'preparations') entry WHERE entry->>'id'=draft->>'id' AND entry#>>'{order,id}'=draft->>'order_id' AND entry->>'state'='submitted' AND entry#>>'{order,creative_snapshot,headline}'='Rollback image') THEN RAISE EXCEPTION 'Submitted preparation or linked order was missing from the list';END IF;
  BEGIN PERFORM public.admin_manage_advertising('confirm_payment',jsonb_build_object('order_id',draft->>'order_id'));RAISE EXCEPTION 'Unreleased image activated';EXCEPTION WHEN raise_exception THEN IF SQLERRM NOT LIKE '%not enabled%' THEN RAISE;END IF;END;
  PERFORM set_config('request.jwt.claim.sub',pending_uid::text,true);EXECUTE 'SET LOCAL ROLE authenticated';
  IF EXISTS(SELECT 1 FROM storage.objects WHERE bucket_id='ad-image-preparations') THEN RAISE EXCEPTION 'Member can view private image';END IF;
