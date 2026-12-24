@@ -1,0 +1,22 @@
+/* Floating WhatsApp shortcut. usse-whatsapp.js picks a clear spot for it; until
+   then (and while scrolling) it is fully hidden and cannot intercept a tap.
+   Every page also carries a permanent WhatsApp link in its footer or page end. */
+html .floating-whatsapp {
+  right: var(--wa-right, 18px); bottom: var(--wa-bottom, 18px); left: auto;
+  box-sizing: border-box; min-width: 48px; height: 48px; max-width: none; padding: 6px 16px 6px 6px; gap: 8px;
+  visibility: hidden; opacity: 0; pointer-events: none; transform: translateY(16px) scale(.94);
+  transition: opacity .16s ease, transform .16s ease, visibility 0s linear .16s;
+}
+html .floating-whatsapp[data-wa="shown"] {
+  visibility: visible; opacity: 1; pointer-events: auto; transform: none;
+  transition: opacity .22s ease, transform .22s ease, visibility 0s;
+}
+html .floating-whatsapp .floating-whatsapp-mark { flex: none; width: 34px; height: 34px; }
+html .floating-whatsapp[data-wa-size="icon"] { width: 48px; padding: 6px; justify-content: center; }
+html .floating-whatsapp[data-wa-size="icon"] .floating-whatsapp-label { display: none; }
+.hub-whatsapp-end { padding: 20px 16px 28px; text-align: center; }
+.hub-whatsapp-end a { display: inline-block; color: var(--hub-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  html .floating-whatsapp, html .floating-whatsapp[data-wa="shown"] { transform: none; transition: none; }
+}
+@media print { html .floating-whatsapp { display: none; } }
