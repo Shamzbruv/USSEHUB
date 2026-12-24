@@ -26,6 +26,9 @@ try{
  r=await get('/sitemaps/jobs-2.xml');html=await r.text();assert(html.includes(jobPath(flyer)));assert(!html.includes('<loc>https://ussehub.com/</loc>'));
  r=await get('/sitemaps/jobs-3.xml');assert.equal(r.status,404);
  for(const route of ['/server.mjs','/server/seo-core.mjs','/package.json','/supabase/migrations/test.sql','/tests/seo.test.mjs','/node_modules/serve/package.json']){r=await get(route);assert.equal(r.status,404,route);}
+ r=await get('/contact?branch=ajm');assert.equal(r.status,200);html=await r.text();assert(html.includes('id="bookingForm"'));assert(html.includes('https://ussehub.com/contact'));
+ r=await get('/sitemaps/pages.xml');assert((await r.text()).includes('<loc>https://ussehub.com/contact</loc>'));
+ for(const route of ['/','/ajm-aloe-jamaica']){r=await get(route);assert.match(await r.text(),/<a href="\/contact(?:\?branch=ajm)?">Contact<\/a>/,'Contact link must not depend on a section that can be paused');}
  r=await get('/admin-sw.js');assert.equal(r.status,200);assert.equal(r.headers.get('service-worker-allowed'),'/');
  r=await get('/ajm-jobzone-employer');assert.equal(r.headers.get('x-robots-tag'),'noindex,nofollow');
  const redirected=await new Promise((resolve,reject)=>{const request=http.get(origin+'/jobs',{headers:{host:'www.ussehub.com'}},response=>{response.resume();resolve(response);});request.on('error',reject);});assert.equal(redirected.headers.location,'https://ussehub.com/jobs');
