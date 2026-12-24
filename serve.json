@@ -100,6 +100,10 @@
     {
       "source": "/ajm-ad-preparation",
       "destination": "/ajm-ad-preparation.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
     }
   ],
   "headers": [

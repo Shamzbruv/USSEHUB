@@ -2014,12 +2014,12 @@
                 <a href="#services">Services</a>
                 <a href="/marketplace">Marketplace</a><a href="/jobs">Jobs in Jamaica</a><a href="ajm-advertising-hub">Business directory</a>
                 <a href="#about">About USSE</a>
-                <a href="#booking">Contact</a>
+                <a href="/contact">Contact</a>
             </div>
 
             <div class="nav-actions">
                 <a class="btn btn-ghost" href="tel:18764221277">Call USSE</a>
-                <a class="btn btn-primary" href="#booking">Book Consultation</a>
+                <a class="btn btn-primary" href="/contact">Book Consultation</a>
             </div>
 
             <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu">☰</button>
@@ -2521,7 +2521,7 @@
                 <a href="ajm-aloe-jamaica.html" data-branch-nav="ajm">AJM</a>
                 <a href="ajm-advertising-hub?advertise=1">Advertise</a>
                 <a href="pistol-operations-logistics.html" data-branch-nav="pistol">PISTOL</a>
-                <a href="#contact">Contact</a>
+                <a href="/contact">Contact</a>
                 <a href="https://wa.me/18764271661?text=Hello%20USSE%20Hub,%0A%0AI%20would%20like%20help%20finding%20the%20right%20subsidiary%20for%20my%20project." target="_blank" rel="noopener">WhatsApp</a>
             </div>
         </div>
@@ -2662,7 +2662,7 @@
             branchDescription.textContent = data.description;
             branchLink.textContent = data.ctaLabel;
             branchLink.dataset.branch = key;
-            branchLink.href = data.link || "#contact";
+            branchLink.href = data.link || "/contact";
 
             branchChips.innerHTML = "";
             data.chips.forEach(chip => {

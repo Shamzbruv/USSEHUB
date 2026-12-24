@@ -3979,7 +3979,7 @@
         panel.innerHTML='<p>'+advEscape(messages[advAccess.state] || 'Contact AJM about advertising access.')+'</p>'+
             (advAccess.state==='sign_in'?'<button type="button" class="btn btn-primary" onclick="triggerLoginFromModal()">Sign in / register</button>':
              advAccess.state==='request_access'?'<label for="adv-access-note">Tell AJM briefly what you would like to advertise</label><textarea id="adv-access-note" minlength="5" maxlength="1000" rows="3"></textarea><button type="button" class="btn btn-primary" id="adv-request-access" onclick="requestAdvAccess()">Request advertising access</button>':'')+
-            '<p><a href="index.html#booking">Contact the AJM team</a></p>';
+            '<p><a href="/contact?branch=ajm">Contact the AJM team</a></p>';
     }
     window.requestAdvAccess=async function(){
         const button=advEl('adv-request-access');if(!button || button.disabled)return;

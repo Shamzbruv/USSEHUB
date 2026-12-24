@@ -90,7 +90,8 @@ const pages = [
     { route: 'sign-referral-agreement', title: 'Review &amp; Sign Referral Agreement — USSE' },
     { route: 'ajm-webpage-builder', title: 'AJM Webpage Builder | Advertising Hub' },
     { route: 'ajm-business-page', title: 'AJM Business Webpage | Advertising Hub' },
-    { route: 'ajm-advertising-hub', title: 'Jamaica Business Directory &amp; Advertising | USSE Hub AJM' }
+    { route: 'ajm-advertising-hub', title: 'Jamaica Business Directory &amp; Advertising | USSE Hub AJM' },
+    { route: 'contact', title: 'Contact USSE Hub | Kingston, Jamaica' }
 ];
 
 try {

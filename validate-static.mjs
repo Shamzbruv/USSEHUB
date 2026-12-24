@@ -26,7 +26,8 @@ const htmlFiles = [
     'ajm-business-page.html',
     'ajm-aloe-jamaica.html',
     'usse-consultancy.html',
-    'pistol-operations-logistics.html'
+    'pistol-operations-logistics.html',
+    'contact.html'
 ];
 
 const errors = [];
