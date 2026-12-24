@@ -73,6 +73,11 @@ const base='http://127.0.0.1:'+server.address().port;
 try{
  let r=await fetch(base+'/');assert.equal(r.status,200);assert.match(await r.text(),/usse-site-state/);
  r=await fetch(base+'/jobs');assert.equal(r.status,503);assert.equal(r.headers.get('retry-after'),'300');assert.match(await r.text(),/JobZone is being updated/);
+ // Links to a paused page are removed from the HTML itself, not only hidden by script.
+ const anchors=html=>[...html.replace(/<script[\s\S]*?<\/script>/g,'').matchAll(/<a\b[^>]*\shref="([^"]*)"/g)].map(m=>m[1]);
+ current=defaults.map(s=>({...s,enabled:!['jobs','consultancy','logistics'].includes(s.key)}));await new Promise(r=>setTimeout(r,5100));
+ for(const route of ['/','/ajm-aloe-jamaica']){const links=anchors(await(await fetch(base+route)).text());assert(links.includes('/contact')||links.includes('/contact?branch=ajm'));assert(!links.some(l=>/usse-consultancy|pistol-operations|^\/jobs/.test(l)),route+' links to a paused page');}
+ r=await fetch(base+'/usse-consultancy.html');assert.equal(r.status,503);const pausedPage=await r.text();assert.match(pausedPage,/href="\/contact\?branch=consultancy"/);assert(!anchors(pausedPage).includes('/jobs'));
  r=await fetch(base+'/ajm-jobzone-admin');assert.equal(r.status,200);assert(!((await r.text()).includes('usse-site-state')));
  r=await fetch(base+'/ajm-analytics');assert.equal(r.status,200);assert.equal(r.headers.get('x-robots-tag'),'noindex,nofollow');
  r=await fetch(base+'/sitemap.xml');assert.equal(r.status,200);assert(!(await r.text()).includes('/jobs-'));

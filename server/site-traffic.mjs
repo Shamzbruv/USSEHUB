@@ -1,4 +1,4 @@
-import {SITE_SECTIONS,publicPage,sectionEnabled,ACTIONS,UUID} from '../assets/usse-site-core.mjs';
+import {SITE_SECTIONS,publicPage,navigationSection,sectionEnabled,ACTIONS,UUID} from '../assets/usse-site-core.mjs';
 import {SUPABASE_URL,SUPABASE_ANON_KEY} from '../assets/usse-public-config.mjs';
 
 const defaults = SITE_SECTIONS.map(section => ({...section,enabled:true,message:'This section is being updated. Please check back shortly.',revision:1}));
@@ -29,11 +29,33 @@ export function siteConfiguration(fetchImpl = fetch) {
     };
 }
 
+// Paused pages answer 503, so their links must not reach visitors, crawlers or
+// link checkers. The browser script applies the same rule to links added later.
+export function withoutPausedLinks(html, pageUrl, sections) {
+    if (sections.every(section => section.enabled !== false)) return html;
+    let removed = false;
+    const cleaned = html.split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<!--[\s\S]*?-->)/i).map((part, index) => index % 2 ? part
+        : part.replace(/<a\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi, tag => {
+            const href = tag.match(/\shref\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+            if (!href) return tag;
+            let target;
+            try { target = new URL((href[1] ?? href[2]).replaceAll('&amp;','&'), pageUrl); } catch { return tag; }
+            if (target.origin !== pageUrl.origin && target.hostname.replace(/^www\./,'') !== 'ussehub.com') return tag;
+            const key = navigationSection(target, pageUrl);
+            if (!key || sectionEnabled(sections, key)) return tag;
+            // A link with an id is driven by page script, so give it a safe target instead.
+            if (/\sid\s*=/i.test(tag)) return tag.replace(href[0], ' href="/contact"');
+            removed = true;
+            return tag.replace(href[0], ' data-hub-paused-link');
+        })).join('');
+    return removed ? cleaned.replace('</head>', '<style>[data-hub-paused-link]{display:none!important}</style></head>') : cleaned;
+}
+
 export function decoratePublicHtml(html, url, sections, {maintenance = false} = {}) {
     const page = publicPage(url);
     if (!page || !html.includes('</body>')) return html;
     const state = JSON.stringify({page,sections,maintenance}).replaceAll('<','\\u003c');
-    return html.replace('</body>',`<script type="application/json" id="usse-site-state">${state}</script><script type="module" src="/assets/usse-site-public.mjs?v=20261126"></script></body>`);
+    return withoutPausedLinks(html, url, sections).replace('</body>',`<script type="application/json" id="usse-site-state">${state}</script><script type="module" src="/assets/usse-site-public.mjs?v=20261126"></script></body>`);
 }
 
 function readBody(req) {
