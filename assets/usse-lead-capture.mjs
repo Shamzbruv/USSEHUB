@@ -1,5 +1,6 @@
 import {normalizeLead} from './usse-leads-core.mjs';
 const ENDPOINT='https://zcptuqrlovflcpqszery.supabase.co/functions/v1/capture-lead';
+const site={call:'18765378173',whatsapp:'18764271661',email:'info@ussehub.com',...window.USSE_CONTACT};
 const contexts=new WeakMap();let returnFocus;
 const branch=()=>({'index.html':'USSE','usse-consultancy.html':'USSE Consultancy','ajm-aloe-jamaica.html':'AJM','pistol-operations-logistics.html':'PISTOL'}[location.pathname.split('/').pop()]|| (location.pathname.includes('consultancy')?'USSE Consultancy':location.pathname.includes('pistol')?'PISTOL':location.pathname.includes('ajm')?'AJM':'USSE'));
 function attribution(){const value={};const p=new URLSearchParams(location.search);for(const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'])if(p.has(k))value[k]=p.get(k);try{value.referrer_host=new URL(document.referrer).hostname;}catch{}return value;}
@@ -16,7 +17,7 @@ function mount(form,{dialog=false}={}){
  form.querySelector('button[id$="WhatsappBtn"]')?.addEventListener('click',()=>submit(ctx,'whatsapp'));return ctx;
 }
 function formData(ctx,source){const get=name=>ctx.form.querySelector(`[name="${name}"],#${name},#lead-${name}`)?.value?.trim()||'';return{customer_name:get('name'),phone:get('phone'),email:get('email'),company:get('company')||get('business'),service:get('service')||ctx.service||(window.USSE_LEAD_BUSINESS?'Business enquiry: '+window.USSE_LEAD_BUSINESS:''),branch:get('branch')||branch(),notes:get('message')+[get('phase')?'Project phase: '+get('phase'):'',get('sector')?'Sector: '+get('sector'):''].filter(Boolean).map(v=>'\n'+v).join(''),source,listing_id:ctx.listingId||window.USSE_LEAD_LISTING||null,source_page:'https://ussehub.com'+location.pathname,attribution:attribution(),consent:ctx.form.querySelector('[name=lead-consent]').checked};}
-function continuation(source,data,target){const text=`Hello ${data.branch}, my name is ${data.customer_name}.\n${data.service?'Service: '+data.service+'\n':''}${data.notes}`;if(source==='whatsapp'){const phone=String(target||'18764271661').replace(/\D/g,'');return phone.length>=7&&phone.length<=15?{href:`https://wa.me/${phone}?text=${encodeURIComponent(text)}`,label:'Continue to WhatsApp'}:null;}if(source==='phone')return{href:'tel:'+String(target||'+18765378173').replace(/[^+\d]/g,''),label:'Call now'};return null;}
+function continuation(source,data,target){const text=`Hello ${data.branch}, my name is ${data.customer_name}.\n${data.service?'Service: '+data.service+'\n':''}${data.notes}`;if(source==='whatsapp'){const phone=String(target||site.whatsapp).replace(/\D/g,'');return phone.length>=7&&phone.length<=15?{href:`https://wa.me/${phone}?text=${encodeURIComponent(text)}`,label:'Continue to WhatsApp'}:null;}if(source==='phone')return{href:'tel:'+String(target||'+'+site.call).replace(/[^+\d]/g,''),label:'Call now'};return null;}
 async function save(data,{requestId,trap=''}){const response=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,request_id:requestId,website_url:trap}),signal:AbortSignal.timeout(25000)});const receipt=await response.json().catch(()=>({}));if(!response.ok||!receipt.saved)throw new Error(receipt.error||'We could not confirm that your enquiry was saved. Please try again.');return receipt;}
 async function submit(ctx,source){
  if(ctx.busy||ctx.saved)return;if(window.USSE_LEAD_PREVIEW){status(ctx,'This is a webpage preview. Open the published page to submit an enquiry.',true);return;}if(!ctx.form.reportValidity())return;let data;try{data=normalizeLead(formData(ctx,source));}catch(e){status(ctx,e.message,true);return;}
@@ -33,9 +34,9 @@ function openContact(channel,target){
  dialogCtx.channel=channel;dialogCtx.target=target;dialogCtx.listingId=window.USSE_LEAD_LISTING||null;dialogCtx.service=window.USSE_LEAD_BUSINESS?`Business enquiry: ${window.USSE_LEAD_BUSINESS}`:'';dialogCtx.requestId=crypto.randomUUID();dialogCtx.saved=false;dialogCtx.status.hidden=true;dialog.showModal();
 }
 document.addEventListener('click',event=>{const a=event.target.closest('a[href]');if(!a||a.hasAttribute('data-usse-direct-contact')||a.closest('.usse-lead-status')||a.closest('.usse-lead-dialog'))return;const href=a.getAttribute('href');let channel,target;
- if(href.startsWith('mailto:')&&(href.includes('info@ussehub.com')||window.USSE_LEAD_LISTING)){channel='email';target=href.slice(7).split('?')[0];}
- else if(href.includes('wa.me/')&&(href.includes('18764271661')||window.USSE_LEAD_LISTING)){channel='whatsapp';target=href.split('wa.me/')[1].split('?')[0];}
- else if(href.startsWith('tel:')&&(href.includes('18765378173')||window.USSE_LEAD_LISTING)){channel='phone';target=href.slice(4);}
+ if(href.startsWith('mailto:')&&(href.includes(site.email)||window.USSE_LEAD_LISTING)){channel='email';target=href.slice(7).split('?')[0];}
+ else if(href.includes('wa.me/')&&(href.includes(site.whatsapp)||window.USSE_LEAD_LISTING)){channel='whatsapp';target=href.split('wa.me/')[1].split('?')[0];}
+ else if(href.startsWith('tel:')&&(href.includes(site.call)||window.USSE_LEAD_LISTING)){channel='phone';target=href.slice(4);}
  if(channel){event.preventDefault();openContact(channel,target);}
 },true);
 let listingRequestId=crypto.randomUUID(),listingBusy=false,lastListingPayload='';

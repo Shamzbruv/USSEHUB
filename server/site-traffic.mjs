@@ -1,4 +1,5 @@
 import {SITE_SECTIONS,publicPage,sectionEnabled,ACTIONS,UUID} from '../assets/usse-site-core.mjs';
+import {DEFAULT_CONTACT,validContact} from '../assets/usse-contact-core.mjs';
 import {SUPABASE_URL,SUPABASE_ANON_KEY} from '../assets/usse-public-config.mjs';
 
 const defaults = SITE_SECTIONS.map(section => ({...section,enabled:true,message:'This section is being updated. Please check back shortly.',revision:1}));
@@ -24,6 +25,24 @@ export function siteConfiguration(fetchImpl = fetch) {
             } catch (error) { if (!cached) throw error; /* Retain the last successfully loaded configuration. */ }
             expires = Date.now()+5000;
             return cached;
+        })();
+        try { return await pending; } finally { pending=null; }
+    };
+}
+
+export function contactConfiguration(fetchImpl = fetch) {
+    let cached = null, expires = 0, pending;
+    return async () => {
+        if (Date.now()<expires) return cached || DEFAULT_CONTACT;
+        if (pending) return pending;
+        pending = (async () => {
+            try {
+                const data = await siteRpc('site_contact',{},fetchImpl);
+                if (!validContact(data)) throw new Error('Invalid contact details');
+                cached = {call:data.call,whatsapp:data.whatsapp,email:data.email};
+                expires = Date.now()+5000;
+            } catch { /* Contact details must never take a page down. */ expires = Date.now()+15000; }
+            return cached || DEFAULT_CONTACT;
         })();
         try { return await pending; } finally { pending=null; }
     };

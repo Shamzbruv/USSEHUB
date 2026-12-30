@@ -59,6 +59,7 @@
     ['ajm-categories', 'Categories & subsegments', 'list'],
     ['ajm-ad-preparation', 'Ad access & image drafts', 'list'],
     ['ajm-analytics', 'Analytics & page controls', 'chart'],
+    ['ajm-analytics#contact-details', 'Contact details', 'people'],
     ['ajm-ad-management', 'Advertising & accounts', 'chart'],
     ['referral-agreements', 'Partners & referrals', 'people']
   ];
