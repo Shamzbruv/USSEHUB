@@ -26,7 +26,7 @@ export function createLeadHandler({client,dispatchSecret,dispatch,waitUntil}){
    if(input.website_url)return reply(400,{error:'Request could not be verified.'});data=normalizeLead(input);
    if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(input.request_id||''))throw new Error('Please refresh the form and try again.');
   }catch(error){return reply(error.status||400,{error:error instanceof SyntaxError?'Invalid enquiry.':error.message});}
-  if(!dispatchSecret)return reply(503,{error:'The enquiry service is temporarily unavailable. Please call 876-422-1277.'});
+  if(!dispatchSecret)return reply(503,{error:'The enquiry service is temporarily unavailable. Please call 876-537-8173.'});
   try{
    const fingerprint=await sha(JSON.stringify(data)),ip=req.headers.get('cf-connecting-ip')||req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()||'unknown';
    const {data:receipt,error}=await client.rpc('capture_usse_lead',{p_data:data,p_request_id:input.request_id,p_fingerprint:fingerprint,p_ip_hash:await sha(dispatchSecret+'|'+ip)});
