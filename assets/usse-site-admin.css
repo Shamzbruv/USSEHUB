@@ -3,3 +3,4 @@
 @media(max-width:480px){.analytics-filters{grid-template-columns:minmax(0,1fr)}.analytics-kpis article{padding:16px}.analytics-chart{height:230px}.site-control-group{padding:16px}.analytics-layout .market-card{padding:18px}}
 
 .analytics-layout .market-table-wrap{overflow-x:auto;max-width:100%}#analytics-notice[data-error=true]{color:var(--hub-danger,#a12f2f)}
+.site-contact-form{display:grid;gap:8px;max-width:560px}.site-contact-form label{display:grid;gap:6px;font-weight:600;margin-top:10px}.site-contact-form input{box-sizing:border-box;width:100%;min-height:46px;font-size:16px}.site-contact-form p{margin:0}.site-contact-form small{color:var(--hub-muted)}.site-contact-form .market-actions{margin-top:14px}

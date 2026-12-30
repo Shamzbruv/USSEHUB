@@ -1,6 +1,7 @@
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.2/+esm';
 import {SUPABASE_URL,SUPABASE_ANON_KEY} from './usse-public-config.mjs';
 import {sectionEnabled} from './usse-site-core.mjs?v=20261126';
+import {mountContactDetails} from './usse-contact-admin.mjs?v=20261230';
 import {escapeHtml as e,csvCell} from './usse-leads-core.mjs';
 
 const sb=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
@@ -58,6 +59,7 @@ function renderControls(){
         }).join('')}</section>`;
     }).join('');
 }
+const contactDetails=mountContactDetails({form:$('site-contact-form'),rpc,notice,isAuthorized:()=>authorized});
 async function loadControls(){
     if(!authorized)return;const epoch=authEpoch;
     const data=await rpc('manage_site_sections',{p_action:'list'});
@@ -82,11 +84,14 @@ $('site-section-controls').onsubmit=async event=>{
     }catch(error){if(epoch===authEpoch){notice(error.message,true);button.disabled=false;}}
 };
 $('sections-refresh').onclick=()=>loadControls().then(()=>notice('Section settings refreshed.')).catch(error=>notice(error.message,true));
-document.querySelectorAll('[data-site-tab]').forEach(button=>button.onclick=()=>{
-    const traffic=button.dataset.siteTab==='traffic';$('analytics-traffic').hidden=!traffic;$('analytics-section-controls').hidden=traffic;
-    document.querySelectorAll('[data-site-tab]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-    if(traffic)chart?.resize();
-});
+function showTab(name){
+    $('analytics-traffic').hidden=name!=='traffic';$('analytics-section-controls').hidden=name!=='sections';$('analytics-contact-details').hidden=name!=='contact';
+    document.querySelectorAll('[data-site-tab]').forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.siteTab===name)));
+    if(name==='traffic')chart?.resize();
+}
+document.querySelectorAll('[data-site-tab]').forEach(button=>button.onclick=()=>showTab(button.dataset.siteTab));
+const openLinkedTab=()=>{if(location.hash==='#contact-details')showTab('contact');};
+window.addEventListener('hashchange',openLinkedTab);openLinkedTab();
 filters.onsubmit=event=>{event.preventDefault();loadReport();};
 filters.elements.preset.onchange=()=>{if(filters.elements.preset.value!=='custom'){preset(filters.elements.preset.value);loadReport();}};
 filters.elements.from.onchange=filters.elements.to.onchange=()=>{filters.elements.preset.value='custom';};
@@ -110,6 +115,8 @@ async function init(){
         authorized=true;$('analytics-signout').hidden=false;$('analytics-login').hidden=true;$('analytics-workspace').hidden=false;
         try{if(localStorage.getItem('usse-analytics-exclude')===null)localStorage.setItem('usse-analytics-exclude','true');$('analytics-exclude').checked=localStorage.getItem('usse-analytics-exclude')==='true';}catch{}
         await loadControls();await loadReport();
+        // Loaded last and on its own, so a problem here cannot block the other tabs.
+        try{await contactDetails.load();}catch(error){if(epoch===authEpoch)notice('Contact details could not be loaded: '+error.message,true);}
     }catch(error){if(epoch===authEpoch){$('analytics-login').hidden=false;notice(error.message,true);}}
 }
 $('analytics-signout').onclick=async()=>{const {error}=await sb.auth.signOut();if(error)notice(error.message,true);};
@@ -117,6 +124,6 @@ $('analytics-login-form').onsubmit=async event=>{
     event.preventDefault();const form=event.currentTarget;const button=form.querySelector('button');button.disabled=true;
     try{const {error}=await sb.auth.signInWithPassword({email:form.elements.email.value.trim(),password:form.elements.password.value});if(error)throw error;form.elements.password.value='';await init();}catch(error){notice(error.message,true);}finally{button.disabled=false;}
 };
-sb.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){authEpoch++;authorized=false;requestVersion++;report=null;sections=[];$('analytics-signout').hidden=true;chart?.destroy();chart=null;$('analytics-workspace').hidden=true;$('analytics-login').hidden=false;$('analytics-kpis').replaceChildren();$('site-section-controls').replaceChildren();notice('Signed out.');}});
+sb.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){authEpoch++;authorized=false;requestVersion++;report=null;sections=[];$('analytics-signout').hidden=true;chart?.destroy();chart=null;$('analytics-workspace').hidden=true;$('analytics-login').hidden=false;$('analytics-kpis').replaceChildren();$('site-section-controls').replaceChildren();contactDetails.clear();notice('Signed out.');}});
 preset(30);await init();
 setInterval(()=>{if(authorized && !loading && document.visibilityState==='visible' && !$('analytics-traffic').hidden)loadReport();},60000);

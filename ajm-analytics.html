@@ -2,8 +2,8 @@
 <html lang="en-JM"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>AJM Analytics &amp; Page Controls | USSE Hub</title><link rel="icon" href="/assets/seo/favicon-96.png">
-<script src="/assets/usse-theme.js" defer></script><link rel="stylesheet" href="/assets/usse-design.css?v=20261105-seo-mobile"><link rel="stylesheet" href="/assets/usse-theme.css"><link rel="stylesheet" href="/assets/usse-market.css"><link rel="stylesheet" href="/assets/usse-site-admin.css?v=20261126">
-<script src="/assets/usse-workspace.js?v=20261126" defer></script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script><script type="module" src="/assets/usse-site-admin.mjs?v=20261126"></script>
+<script src="/assets/usse-theme.js" defer></script><link rel="stylesheet" href="/assets/usse-design.css?v=20261105-seo-mobile"><link rel="stylesheet" href="/assets/usse-theme.css"><link rel="stylesheet" href="/assets/usse-market.css"><link rel="stylesheet" href="/assets/usse-site-admin.css?v=20261230">
+<script src="/assets/usse-workspace.js?v=20261230" defer></script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script><script type="module" src="/assets/usse-site-admin.mjs?v=20261230"></script>
 </head><body class="hub-admin" data-hub-page="ajm-analytics">
 <header class="market-site-header"><a class="market-site-brand" href="/admin-app"><img src="/aloe logo.png" alt="Aloe Jamaica" width="46" height="46"><span><strong>AJM Analytics</strong><small>USSE ADMINISTRATOR WORKSPACE</small></span></a><nav aria-label="Main navigation"><a href="/admin-app">Admin app</a><a href="/ajm-ad-management">Advertising reports</a><a href="/marketplace">View Marketplace</a><button id="analytics-signout" type="button" hidden>Sign out</button></nav></header>
 <main class="market-shell">
@@ -11,7 +11,7 @@
 <p id="analytics-notice" class="market-notice" role="status" aria-live="polite">Checking your administrator account…</p>
 <section id="analytics-login" class="market-card" hidden><h2>Sign in with your administrator account</h2><form id="analytics-login-form" class="market-form"><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button type="submit" class="primary">Sign in</button></form></section>
 <div id="analytics-workspace" hidden>
-<nav class="market-tabs" aria-label="Analytics workspace"><button type="button" data-site-tab="traffic" aria-pressed="true">Traffic analytics</button><button type="button" data-site-tab="sections" aria-pressed="false">Pages &amp; sections</button></nav>
+<nav class="market-tabs" aria-label="Analytics workspace"><button type="button" data-site-tab="traffic" aria-pressed="true">Traffic analytics</button><button type="button" data-site-tab="sections" aria-pressed="false">Pages &amp; sections</button><button type="button" data-site-tab="contact" aria-pressed="false">Contact details</button></nav>
 <section id="analytics-traffic">
 <form id="analytics-filters" class="analytics-filters">
 <label>Period<select name="preset"><option value="1">Today</option><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="custom">Custom dates</option></select></label>
@@ -31,4 +31,13 @@
 <details class="market-card analytics-definitions"><summary>How these numbers are calculated</summary><p>Each page load is recorded once, including retries. A browser keeps the same anonymous visitor identifier across visits. Sessions restart after 30 minutes of inactivity. Browser and session totals are counted across the entire selected period.</p><p>Section views are recorded when an area becomes visible. Contact, share and apply figures count actions and clicks. Completed applications and enquiries remain in their respective registers.</p><p>Browser and session counts depend on browser storage. Page views can still be measured when storage is unavailable. Automated crawlers, administrative pages and preview URLs are excluded from browser tracking.</p><label class="market-check"><input id="analytics-exclude" type="checkbox">Exclude this browser from public traffic tracking</label></details>
 </section>
 <section id="analytics-section-controls" hidden><div class="market-top"><div><h2>Pages &amp; sections</h2><p>Pause a page while preparing updates. Visitors see your update message, and links to the paused page are hidden. Workspace tools remain accessible.</p></div><button id="sections-refresh" type="button">Refresh settings</button></div><p>Saved settings reach new page loads within five seconds. Open pages refresh their section visibility every 30 seconds.</p><div id="site-section-controls"></div></section>
+<section id="analytics-contact-details" hidden><h2>Contact details</h2><p>These appear on the home, Contact, USSE Consultancy, AJM, PISTOL and Advertising Hub pages, wherever visitors can call, WhatsApp or email you.</p>
+<form id="site-contact-form" class="market-card site-contact-form">
+<label>Calling number<input name="call" type="tel" autocomplete="off" required aria-describedby="contact-call-preview"></label><small id="contact-call-preview" data-preview="call"></small>
+<label>WhatsApp number<input name="whatsapp" type="tel" autocomplete="off" required aria-describedby="contact-whatsapp-preview"></label><small id="contact-whatsapp-preview" data-preview="whatsapp"></small>
+<p class="analytics-muted">Only change this once the new number is working on WhatsApp.</p>
+<label>Email address<input name="email" type="email" autocomplete="off" maxlength="254" required></label>
+<p class="analytics-muted">This changes the address shown on the website. It does not create a mailbox.</p>
+<div class="market-actions"><button type="submit" class="primary" disabled>Save contact details</button><button type="button" data-refresh>Refresh</button></div><p class="analytics-muted" data-saved></p>
+</form></section>
 </div></main></body></html>
